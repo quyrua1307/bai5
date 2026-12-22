@@ -22,6 +22,8 @@ namespace bai5
             {
                 using (var context = new AppDbContext())
                 {
+                    await context.Database.EnsureCreatedAsync();
+
                     if (!await context.Classes.AnyAsync())
                     {
                         context.Classes.AddRange(

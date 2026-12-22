@@ -9,12 +9,8 @@ namespace bai5
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            // Sửa lại Server cho đúng máy của bạn nếu cần (VD: localhost\SQLEXPRESS)
-            optionsBuilder.UseSqlServer(
-                "Server=.;" +
-                "Database=QuanLySinhVien;" +
-                "Trusted_Connection=True;TrustServerCertificate=True;"
-            );
+            string dbPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "QuanLySinhVien.db");
+            optionsBuilder.UseSqlite($"Data Source={dbPath}");
         }
     }
 }
